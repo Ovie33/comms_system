@@ -57,8 +57,12 @@ export default function LoginPage() {
         setError(json.error || "Login failed");
         return;
       }
-      // TODO: route by role once profile fetch is added
-      router.push("/student");
+      const role = json.user?.user_metadata?.role;
+      if (role === "admin") {
+        router.push("/admin");
+      } else {
+        router.push("/student");
+      }
     } catch (err) {
       setError("Login failed. Please try again.");
     } finally {

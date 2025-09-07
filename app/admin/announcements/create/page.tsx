@@ -60,20 +60,21 @@ function CreateAnnouncementContent({ adminData }: { adminData: any }) {
         }),
       });
 
-      const result = await response.json();
-
       if (!response.ok) {
-        throw new Error(result.error || "Failed to save announcement");
+        const errorText = await response.text();
+        throw new Error(errorText || "Failed to save announcement");
       }
+
+      const result = await response.json();
 
       alert(result.message || `Announcement ${saveAs} successfully!`);
 
       if (saveAs === "published") {
         window.location.href = "/admin/announcements";
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error saving announcement:", error);
-      alert("Error saving announcement. Please try again.");
+      alert(`Error saving announcement: ${error.message}`);
     } finally {
       setIsSubmitting(false);
     }

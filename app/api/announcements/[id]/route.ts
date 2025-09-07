@@ -40,7 +40,7 @@ export async function GET(
       .select(
         `
         *,
-        profiles!announcements_author_id_fkey (
+        users!announcements_author_id_fkey (
           name,
           email
         )
@@ -189,7 +189,7 @@ export async function PUT(
             content: announcement.content,
             course: announcement.course,
             priority: announcement.priority,
-            author: announcement.author_name,
+            author: announcement.author,
             createdAt: announcement.created_at,
             attachments: announcement.attachments?.map((att: any) => ({
               name: att.name,
@@ -215,7 +215,7 @@ export async function PUT(
             action: "published",
             title: `Published announcement: ${announcement.title}`,
             user_id: userId,
-            user_name: announcement.author_name,
+            user_name: announcement.author,
             metadata: {
               announcement_id: announcement.id,
               course: announcement.course,
@@ -237,7 +237,7 @@ export async function PUT(
             action: "updated",
             title: `Updated announcement: ${announcement.title}`,
             user_id: userId,
-            user_name: announcement.author_name,
+            user_name: announcement.author,
             metadata: {
               announcement_id: announcement.id,
               course: announcement.course,
@@ -302,7 +302,7 @@ export async function DELETE(
     // Get existing announcement for logging
     const { data: existingAnnouncement } = await supabase
       .from("announcements")
-      .select("title, course, author_name")
+      .select("title, course, author")
       .eq("id", id)
       .single();
 
@@ -329,7 +329,7 @@ export async function DELETE(
             action: "deleted",
             title: `Deleted announcement: ${existingAnnouncement.title}`,
             user_id: userId,
-            user_name: existingAnnouncement.author_name,
+            user_name: existingAnnouncement.author,
             metadata: {
               announcement_id: id,
               course: existingAnnouncement.course,

@@ -43,8 +43,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Get user profile for author info
-    const { data: profile } = await supabase
-      .from("profiles")
+    const { createSupabaseAdminClient } = await import("@/lib/supabase/admin");
+    const admin = createSupabaseAdminClient();
+    const { data: profile } = await admin
+      .from("users")
       .select("name")
       .eq("id", userId)
       .single();
@@ -55,12 +57,13 @@ export async function POST(request: NextRequest) {
     const announcementData = {
       title,
       description,
-      content,
+      full_content: content,
       course,
       priority,
+      date: new Date().toISOString(),
       status,
       author_id: userId,
-      author_name: authorName,
+      author: authorName,
       attachments: attachments || [],
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
@@ -105,7 +108,7 @@ export async function POST(request: NextRequest) {
           };
 
           // Send emails
-          emailResult = await sendAnnouncementEmails(emailData, studentEmails);
+          // emailResult = await sendAnnouncementEmails(emailData, studentEmails);
         } else {
           emailResult = {
             success: true,
@@ -268,7 +271,7 @@ export async function PUT(request: NextRequest) {
             content: existingAnnouncement.content,
             course: existingAnnouncement.course,
             priority: existingAnnouncement.priority,
-            author: existingAnnouncement.author_name,
+            author: existingAnnouncement.author,
             createdAt: existingAnnouncement.created_at,
             attachments: existingAnnouncement.attachments?.map((att: any) => ({
               name: att.name,

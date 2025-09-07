@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
       .select(
         `
         *,
-        profiles!announcements_author_id_fkey (
+        users!announcements_author_id_fkey (
           name,
           email
         )

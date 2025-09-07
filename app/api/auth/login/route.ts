@@ -22,7 +22,6 @@ export async function POST(req: NextRequest) {
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 401 });
     }
-
     return NextResponse.json({ user: data.user, session: data.session });
   } catch (err: any) {
     return NextResponse.json(

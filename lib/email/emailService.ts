@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import nodemailer from "nodemailer";
 
 export interface EmailTemplate {
   subject: string;
@@ -334,62 +335,88 @@ export async function sendAnnouncementEmails(
   announcement: AnnouncementEmailData,
   recipientEmails: string[]
 ): Promise<{ success: boolean; message: string; failedEmails?: string[] }> {
-  try {
-    const supabase = await createSupabaseServerClient();
-    const emailTemplate = createAnnouncementEmailTemplate(announcement);
+  const emailTemplate = createAnnouncementEmailTemplate(announcement);
 
-    // For now, we'll use Supabase Edge Functions to send emails
-    // You can replace this with your preferred email service (SendGrid, Mailgun, etc.)
-
-    const { data, error } = await supabase.functions.invoke(
-      "send-announcement-email",
-      {
-        body: {
-          recipients: recipientEmails,
-          subject: emailTemplate.subject,
-          htmlContent: emailTemplate.htmlContent,
-          textContent: emailTemplate.textContent,
-          announcement: {
-            id: Date.now(), // temporary ID
-            title: announcement.title,
-            course: announcement.course,
-            priority: announcement.priority,
-          },
+  if (process.env.NODE_ENV === "development") {
+    // Use Ethereal for fast local development
+    try {
+      const transporter = nodemailer.createTransport({
+        host: "smtp.ethereal.email",
+        port: 587,
+        secure: false, // true for 465, false for other ports
+        auth: {
+          user: process.env.ETHEREAL_USER, // Generate credentials at https://ethereal.email/create
+          pass: process.env.ETHEREAL_PASS,
         },
-      }
-    );
+      });
 
-    if (error) {
-      console.error("Error sending emails via Edge Function:", error);
+      const info = await transporter.sendMail({
+        from: '"UniComms System" <noreply@unicomms.system>',
+        to: recipientEmails.join(", "),
+        subject: emailTemplate.subject,
+        text: emailTemplate.textContent,
+        html: emailTemplate.htmlContent,
+      });
 
-      // Fallback: Log email details for manual processing
-      console.log("Email would be sent to:", recipientEmails);
-      console.log("Subject:", emailTemplate.subject);
-      console.log("Content preview:", announcement.description);
+      console.log("Message sent: %s", info.messageId);
+      const previewUrl = nodemailer.getTestMessageUrl(info);
+      console.log("Preview URL: %s", previewUrl);
 
       return {
+        success: true,
+        message: `DEV: Email preview link sent to console. Preview at: ${previewUrl}`,
+      };
+    } catch (error) {
+      console.error("Error sending email with Ethereal:", error);
+      return {
         success: false,
-        message:
-          "Email service temporarily unavailable. Announcement saved successfully.",
+        message: "Failed to send development email.",
+        failedEmails: recipientEmails,
       };
     }
+  } else {
+    // Production: Use Supabase Edge Functions
+    try {
+      const supabase = await createSupabaseServerClient();
+      const { data, error } = await supabase.functions.invoke(
+        "send-announcement-email",
+        {
+          body: {
+            recipients: recipientEmails,
+            subject: emailTemplate.subject,
+            htmlContent: emailTemplate.htmlContent,
+            textContent: emailTemplate.textContent,
+            announcement: {
+              id: Date.now(), // temporary ID
+              title: announcement.title,
+              course: announcement.course,
+              priority: announcement.priority,
+            },
+          },
+        }
+      );
 
-    return {
-      success: true,
-      message: `Announcement published and emails sent to ${recipientEmails.length} students.`,
-    };
-  } catch (error) {
-    console.error("Error in sendAnnouncementEmails:", error);
+      if (error) {
+        console.error("Error sending emails via Edge Function:", error);
+        return {
+          success: false,
+          message:
+            "Email service temporarily unavailable. Announcement saved successfully.",
+        };
+      }
 
-    // Log for debugging
-    console.log("Would send email to:", recipientEmails.length, "recipients");
-    console.log("Announcement:", announcement.title);
-
-    return {
-      success: false,
-      message: "Failed to send emails. Announcement saved successfully.",
-      failedEmails: recipientEmails,
-    };
+      return {
+        success: true,
+        message: `Announcement published and emails sent to ${recipientEmails.length} students.`,
+      };
+    } catch (error) {
+      console.error("Error in sendAnnouncementEmails (production):", error);
+      return {
+        success: false,
+        message: "Failed to send emails. Announcement saved successfully.",
+        failedEmails: recipientEmails,
+      };
+    }
   }
 }
 

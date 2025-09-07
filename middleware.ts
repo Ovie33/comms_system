@@ -3,14 +3,13 @@ import type { NextRequest } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 // Define protected routes
-// const protectedRoutes = [
-//   "/admin",
-//   "/student",
-//   "/api/announcements",
-//   "/api/admin",
-//   "/api/student",
-// ];
-const protectedRoutes: string[] = [];
+const protectedRoutes = [
+  "/admin",
+  "/student",
+  "/api/announcements",
+  "/api/admin",
+  "/api/student",
+];
 
 // Define admin-only routes
 const adminOnlyRoutes = [
@@ -54,7 +53,9 @@ export async function middleware(request: NextRequest) {
     }
 
     // Get user profile to check role
-    const { data: profile, error: profileError } = await supabase
+    const { createSupabaseAdminClient } = await import("@/lib/supabase/admin");
+    const admin = createSupabaseAdminClient();
+    const { data: profile, error: profileError } = await admin
       .from("users")
       .select("role")
       .eq("id", user.id)
