@@ -8,6 +8,7 @@ import { AnnouncementCard } from "@/components/student/AnnouncementCard";
 import { StatCard } from "@/components/student/StatCard";
 import { useSidebar } from "@/components/providers/SidebarProvider";
 import { useStudentData, useAnnouncements } from "@/hooks/useData";
+import type { Announcement } from "@/lib/data/dummyDatabase";
 
 function DashboardContent() {
   const { isCollapsed } = useSidebar();
@@ -23,7 +24,7 @@ function DashboardContent() {
           ...studentInfo,
           enrolledCourses: [
             {
-              id: "d2efb259-0b3e-442c-a473-86d5a2573c42",
+              id: 1,
               code: "CSC101",
               name: "Introduction to Computer Science",
               instructor: "Dr. Smith",
@@ -31,7 +32,7 @@ function DashboardContent() {
               progress: 80,
             },
             {
-              id: "f7b4c3a1-9e8d-4f6a-b5c2-1e4d8c7b6a5d",
+              id: 2,
               code: "MTH101",
               name: "Calculus I",
               instructor: "Prof. Jones",
@@ -39,7 +40,7 @@ function DashboardContent() {
               progress: 75,
             },
             {
-              id: "a3b2c1d0-5e4f-6a7b-8c9d-0e1f2a3b4c5d",
+              id: 3,
               code: "PHY101",
               name: "General Physics I",
               instructor: "Dr. Williams",
@@ -175,7 +176,7 @@ function DashboardContent() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {studentData.enrolledCourses.map((course: any) => (
+                  {studentData.enrolledCourses.map((course: { id: number; code: string; name: string; instructor: string; credits: number; progress: number }) => (
                     <CourseCard key={course.id} course={course} />
                   ))}
                 </div>
@@ -193,7 +194,7 @@ function DashboardContent() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {studentData.recentAnnouncements.map((announcement: any) => (
+                  {studentData.recentAnnouncements.map((announcement: Announcement) => (
                     <AnnouncementCard
                       key={announcement.id}
                       announcement={announcement}

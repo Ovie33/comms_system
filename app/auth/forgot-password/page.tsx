@@ -35,7 +35,7 @@ export default function ForgotPasswordPage() {
 
       // For demo purposes, always succeed
       setIsSubmitted(true);
-    } catch (err) {
+    } catch {
       setError("Failed to send reset email. Please try again.");
     } finally {
       setIsLoading(false);
@@ -66,7 +66,7 @@ export default function ForgotPasswordPage() {
             Check your email
           </h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            We've sent a password reset link to your email address
+            We&apos;ve sent a password reset link to your email address
           </p>
         </div>
 
@@ -93,10 +93,10 @@ export default function ForgotPasswordPage() {
                 Email sent successfully
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                We've sent a password reset link to <strong>{email}</strong>
+                We&apos;ve sent a password reset link to <strong>{email}</strong>
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Didn't receive the email? Check your spam folder or try again in
+                Didn&apos;t receive the email? Check your spam folder or try again in
                 a few minutes.
               </p>
             </div>
@@ -137,7 +137,7 @@ export default function ForgotPasswordPage() {
           Forgot your password?
         </h2>
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          No worries! Enter your email and we'll send you a reset link
+          No worries! Enter your email and we&apos;ll send you a reset link
         </p>
       </div>
 
@@ -180,7 +180,7 @@ export default function ForgotPasswordPage() {
                 placeholder="Enter your email address"
               />
               <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                We'll send a password reset link to this email address
+                We&apos;ll send a password reset link to this email address
               </p>
             </div>
 

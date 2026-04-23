@@ -59,11 +59,14 @@ export default function LoginPage() {
       }
       const role = json.user?.user_metadata?.role;
       if (role === "admin") {
+        console.log("Admin role detected");
         router.push("/admin");
+        console.log("redirect success");
       } else {
+        console.log("Student role detected");
         router.push("/student");
       }
-    } catch (err) {
+    } catch {
       setError("Login failed. Please try again.");
     } finally {
       setIsLoading(false);
@@ -196,7 +199,7 @@ export default function LoginPage() {
       {/* Sign Up Link */}
       <div className="text-center">
         <p className="text-sm text-gray-600 dark:text-gray-400">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link
             href="/auth/register"
             className="font-medium text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300"

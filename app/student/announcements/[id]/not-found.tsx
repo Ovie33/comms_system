@@ -62,7 +62,7 @@ export default function NotFound() {
                 Announcement Not Found
               </h1>
               <p className="text-gray-600 dark:text-gray-300 mb-8">
-                The announcement you're looking for doesn't exist or may have
+                The announcement you&apos;re looking for doesn&apos;t exist or may have
                 been removed.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

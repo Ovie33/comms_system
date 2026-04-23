@@ -23,9 +23,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 401 });
     }
     return NextResponse.json({ user: data.user, session: data.session });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Login failed";
     return NextResponse.json(
-      { error: err?.message || "Login failed" },
+      { error: message },
       { status: 500 }
     );
   }

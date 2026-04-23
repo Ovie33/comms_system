@@ -1,21 +1,19 @@
 "use client";
 
 import { Layout } from "@/components/layout/Layout";
-import { Card, CardHeader, CardContent } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { useSidebar } from "@/components/providers/SidebarProvider";
-import { useAnnouncements, useAdminData } from "@/hooks/useData";
+import { useAnnouncementById, useAdminData } from "@/hooks/useData";
 import { notFound, useParams } from "next/navigation";
 import Link from "next/link";
 
 export default function AdminAnnouncementDetailPage() {
   const params = useParams();
   const { adminData, loading: adminLoading } = useAdminData("AD2024001");
-  const { getAnnouncementById } = useAnnouncements();
-
   const announcementId = parseInt(params.id as string);
-  const announcement = getAnnouncementById(announcementId);
+  const { announcement, loading: announcementLoading } = useAnnouncementById(announcementId);
 
-  if (adminLoading) {
+  if (adminLoading || announcementLoading) {
     return (
       <Layout
         userName="Loading..."
@@ -293,7 +291,7 @@ export default function AdminAnnouncementDetailPage() {
                       Attachments
                     </h3>
                     <div className="space-y-2">
-                      {announcement.attachments.map((attachment, index) => (
+                      {announcement.attachments.map((attachment: { name: string; size: string }, index: number) => (
                         <div
                           key={index}
                           className="flex items-center justify-between p-3 bg-theme-secondary rounded-lg"

@@ -151,7 +151,7 @@ function ComingSoonContent() {
                 </span>
               </div>
               <p className="text-sm text-black dark:text-yellow-300">
-                We're working hard to bring you this feature. Stay tuned for
+                We&apos;re working hard to bring you this feature. Stay tuned for
                 updates!
               </p>
             </div>

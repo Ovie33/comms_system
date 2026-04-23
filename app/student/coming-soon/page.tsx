@@ -69,14 +69,14 @@ export default function ComingSoonPage() {
             </h1>
 
             <p className="text-xl text-theme-secondary mb-8 leading-relaxed">
-              We're working hard to bring you the{" "}
+              We&apos;re working hard to bring you the{" "}
               <strong>{feature.toLowerCase()}</strong> feature. This section
               will be available in a future update of UniComms.
             </p>
 
             <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6 mb-8">
               <h3 className="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">
-                What's Available Now
+                What&apos;s Available Now
               </h3>
               <ul className="text-blue-700 dark:text-blue-300 space-y-2">
                 <li className="flex items-center">

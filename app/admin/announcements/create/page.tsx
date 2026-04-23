@@ -6,7 +6,7 @@ import { Card, CardHeader, CardContent } from "@/components/ui/Card";
 import { useSidebar } from "@/components/providers/SidebarProvider";
 import Link from "next/link";
 
-function CreateAnnouncementContent({ adminData }: { adminData: any }) {
+function CreateAnnouncementContent() {
   const { isCollapsed } = useSidebar();
   const [formData, setFormData] = useState({
     title: "",
@@ -72,9 +72,10 @@ function CreateAnnouncementContent({ adminData }: { adminData: any }) {
       if (saveAs === "published") {
         window.location.href = "/admin/announcements";
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error saving announcement:", error);
-      alert(`Error saving announcement: ${error.message}`);
+      const message = error instanceof Error ? error.message : "Unknown error";
+      alert(`Error saving announcement: ${message}`);
     } finally {
       setIsSubmitting(false);
     }
@@ -373,7 +374,7 @@ function CreateAnnouncementContent({ adminData }: { adminData: any }) {
 export default function CreateAnnouncement() {
   return (
     <Layout userName="Admin" userId="admin" role="admin" showWelcome={false}>
-      <CreateAnnouncementContent adminData={{}} />
+      <CreateAnnouncementContent />
     </Layout>
   );
 }

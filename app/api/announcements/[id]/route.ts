@@ -145,7 +145,7 @@ export async function PUT(
     }
 
     // Prepare update data
-    const updateData: any = {
+    const updateData: Record<string, unknown> = {
       updated_at: new Date().toISOString(),
     };
 
@@ -191,7 +191,7 @@ export async function PUT(
             priority: announcement.priority,
             author: announcement.author,
             createdAt: announcement.created_at,
-            attachments: announcement.attachments?.map((att: any) => ({
+            attachments: announcement.attachments?.map((att: { name: string; url?: string }) => ({
               name: att.name,
               url: att.url || "#",
             })),
@@ -251,7 +251,7 @@ export async function PUT(
       }
     }
 
-    const response: any = {
+    const response: { success: boolean; announcement: unknown; message: string; email?: { success: boolean; message: string } } = {
       success: true,
       announcement,
       message: "Announcement updated successfully",

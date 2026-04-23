@@ -62,14 +62,15 @@ export async function POST(req: NextRequest) {
           { status: 201 }
         );
       }
-    } catch (e) {
+    } catch {
       // No admin client configured; proceed anyway
     }
 
     return NextResponse.json({ user: signUpData.user }, { status: 201 });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Registration failed";
     return NextResponse.json(
-      { error: err?.message || "Registration failed" },
+      { error: message },
       { status: 500 }
     );
   }

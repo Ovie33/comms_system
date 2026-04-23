@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
+
 // Define protected routes
 const protectedRoutes = [
   "/admin",
@@ -44,30 +45,34 @@ export async function middleware(request: NextRequest) {
       data: { user },
       error,
     } = await supabase.auth.getUser();
+    console.log("User:", user);
+    console.log("Error:", error);
 
     if (error || !user) {
       // Redirect to login if no session
+      console.log("No user found. Redirecting to login.");
       const loginUrl = new URL("/auth/login", request.url);
       loginUrl.searchParams.set("redirectTo", pathname);
       return NextResponse.redirect(loginUrl);
     }
 
-    // Get user profile to check role
-    const { createSupabaseAdminClient } = await import("@/lib/supabase/admin");
-    const admin = createSupabaseAdminClient();
-    const { data: profile, error: profileError } = await admin
-      .from("users")
-      .select("role")
-      .eq("id", user.id)
-      .single();
+    // // Get user profile to check role
+    // const { createSupabaseAdminClient } = await import("@/lib/supabase/admin");
+    // const admin = createSupabaseAdminClient();
+    // const { data: profile, error: profileError } = await admin
+    //   .from("users")
+    //   .select("role")
+    //   .eq("id", user.id)
+    //   .single();
 
-    if (profileError || !profile) {
-      // If no profile found, redirect to login
-      const loginUrl = new URL("/auth/login", request.url);
-      return NextResponse.redirect(loginUrl);
-    }
+    // if (profileError || !profile) {
+    //   // If no profile found, redirect to login
+    //   const loginUrl = new URL("/auth/login", request.url);
+    //   return NextResponse.redirect(loginUrl);
+    // }
 
-    const userRole = profile.role;
+    const userRole = user.user_metadata.role;
+    console.log("User role:", userRole);
 
     // Check admin-only routes
     if (adminOnlyRoutes.some((route) => pathname.startsWith(route))) {

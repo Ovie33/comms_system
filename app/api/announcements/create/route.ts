@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
     // Get user info from headers (set by middleware)
     const userId = request.headers.get("x-user-id");
     const userRole = request.headers.get("x-user-role");
-    const userEmail = request.headers.get("x-user-email");
+    // userEmail retrieved but not used in current flow
 
     if (!userId || userRole !== "admin") {
       return NextResponse.json(
@@ -93,19 +93,19 @@ export async function POST(request: NextRequest) {
 
         if (studentEmails.length > 0) {
           // Prepare email data
-          const emailData: AnnouncementEmailData = {
-            title,
-            description,
-            content,
-            course,
-            priority: priority as "high" | "medium" | "low",
-            author: authorName,
-            createdAt: announcement.created_at,
-            attachments: attachments?.map((att: any) => ({
-              name: att.name,
-              url: att.url || "#",
-            })),
-          };
+          // const emailData: AnnouncementEmailData = {
+          //   title,
+          //   description,
+          //   content,
+          //   course,
+          //   priority: priority as "high" | "medium" | "low",
+          //   author: authorName,
+          //   createdAt: announcement.created_at,
+          //   attachments: attachments?.map((att: { name: string; url?: string }) => ({
+          //     name: att.name,
+          //     url: att.url || "#",
+          //   })),
+          // };
 
           // Send emails
           // emailResult = await sendAnnouncementEmails(emailData, studentEmails);
@@ -139,8 +139,8 @@ export async function POST(request: NextRequest) {
               email_sent: emailResult?.success || false,
               recipients_count: emailResult?.success
                 ? (
-                    await getStudentEmailsForCourse(course)
-                  ).length
+                  await getStudentEmailsForCourse(course)
+                ).length
                 : 0,
             },
             created_at: new Date().toISOString(),
@@ -173,7 +173,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Prepare response
-    const response: any = {
+    const response: { success: boolean; announcement: unknown; message: string; email?: { success: boolean; message: string } } = {
       success: true,
       announcement,
       message:
@@ -273,7 +273,7 @@ export async function PUT(request: NextRequest) {
             priority: existingAnnouncement.priority,
             author: existingAnnouncement.author,
             createdAt: existingAnnouncement.created_at,
-            attachments: existingAnnouncement.attachments?.map((att: any) => ({
+            attachments: existingAnnouncement.attachments?.map((att: { name: string; url?: string }) => ({
               name: att.name,
               url: att.url || "#",
             })),
@@ -290,7 +290,7 @@ export async function PUT(request: NextRequest) {
       }
     }
 
-    const response: any = {
+    const response: { success: boolean; announcement: unknown; message: string; email?: { success: boolean; message: string } } = {
       success: true,
       announcement,
       message: `Announcement ${status} successfully`,

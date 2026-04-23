@@ -80,7 +80,7 @@ export default function ResetPasswordPage() {
 
       // For demo purposes, always succeed
       setIsSuccess(true);
-    } catch (err) {
+    } catch {
       setError("Failed to reset password. Please try again.");
     } finally {
       setIsLoading(false);

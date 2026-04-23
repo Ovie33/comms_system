@@ -102,7 +102,7 @@ export default function RegisterPage() {
       router.push(
         `/auth/login?message=Registration successful! Please sign in.`
       );
-    } catch (err) {
+    } catch {
       setError("Registration failed. Please try again.");
     } finally {
       setIsLoading(false);

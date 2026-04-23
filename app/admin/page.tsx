@@ -6,10 +6,13 @@ import { StatCard } from "@/components/admin/StatCard";
 import { RecentActivityCard } from "@/components/admin/RecentActivityCard";
 import { useSidebar } from "@/components/providers/SidebarProvider";
 import { useAdminData } from "@/hooks/useData";
+import Link from "next/link";
 
 function DashboardContent() {
   const { isCollapsed } = useSidebar();
   const { adminData, loading, error } = useAdminData("AD2024001");
+
+
 
   if (loading) {
     return (
@@ -39,9 +42,8 @@ function DashboardContent() {
 
   return (
     <div
-      className={`p-4 transition-all duration-300 ${
-        isCollapsed ? "lg:pl-6 lg:pr-6" : "lg:pl-4 lg:pr-4"
-      }`}
+      className={`p-4 transition-all duration-300 ${isCollapsed ? "lg:pl-6 lg:pr-6" : "lg:pl-4 lg:pr-4"
+        }`}
     >
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mb-6">
@@ -186,7 +188,7 @@ function DashboardContent() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-2 ">
-                <a
+                <Link
                   href="/admin/announcements/create"
                   className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors text-center"
                 >
@@ -208,8 +210,8 @@ function DashboardContent() {
                   <p className="text-xs font-medium text-theme-primary">
                     Create Announcement
                   </p>
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/admin/coming-soon?feature=Users"
                   className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors text-center"
                 >
@@ -231,8 +233,8 @@ function DashboardContent() {
                   <p className="text-xs font-medium text-theme-primary">
                     Manage Users
                   </p>
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/admin/coming-soon?feature=Courses"
                   className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-900/30 transition-colors text-center"
                 >
@@ -254,8 +256,8 @@ function DashboardContent() {
                   <p className="text-xs font-medium text-theme-primary">
                     Manage Courses
                   </p>
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/admin/coming-soon?feature=Reports"
                   className="p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg hover:bg-orange-100 dark:hover:bg-orange-900/30 transition-colors text-center"
                 >
@@ -277,7 +279,7 @@ function DashboardContent() {
                   <p className="text-xs font-medium text-theme-primary">
                     View Reports
                   </p>
-                </a>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -291,7 +293,7 @@ function DashboardContent() {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {adminData.recentActivity.map((activity) => (
+                {adminData.recentActivity.map((activity: any) => (
                   <RecentActivityCard key={activity.id} activity={activity} />
                 ))}
               </div>

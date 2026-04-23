@@ -298,7 +298,7 @@ export async function getStudentEmailsForCourse(
       }
 
       return (
-        students?.map((student: any) => student.email).filter(Boolean) || []
+        students?.map((student: { email: string }) => student.email).filter(Boolean) || []
       );
     } else {
       // For course-specific announcements, get enrolled students
@@ -320,7 +320,7 @@ export async function getStudentEmailsForCourse(
 
       return (
         enrollments
-          ?.map((enrollment: any) => enrollment.profiles.email)
+          ?.map((enrollment: { profiles: { email: string } }) => enrollment.profiles.email)
           .filter(Boolean) || []
       );
     }
@@ -378,7 +378,7 @@ export async function sendAnnouncementEmails(
     // Production: Use Supabase Edge Functions
     try {
       const supabase = await createSupabaseServerClient();
-      const { data, error } = await supabase.functions.invoke(
+      const { error } = await supabase.functions.invoke(
         "send-announcement-email",
         {
           body: {

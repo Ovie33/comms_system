@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
     const to = from + limit - 1;
     query = query.range(from, to);
 
-    const { data: announcements, error, count } = await query;
+    const { data: announcements, error } = await query;
 
     if (error) {
       console.error("Error fetching announcements:", error);

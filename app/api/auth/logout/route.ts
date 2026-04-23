@@ -6,9 +6,10 @@ export async function POST() {
     const supabase = await createSupabaseServerClient();
     await supabase.auth.signOut();
     return NextResponse.json({ ok: true });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Logout failed";
     return NextResponse.json(
-      { error: error?.message || "Logout failed" },
+      { error: message },
       { status: 500 }
     );
   }

@@ -8,9 +8,10 @@ export async function GET() {
       data: { user },
     } = await supabase.auth.getUser();
     return NextResponse.json({ user });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Failed to get session";
     return NextResponse.json(
-      { error: error?.message || "Failed to get session" },
+      { error: message },
       { status: 500 }
     );
   }
