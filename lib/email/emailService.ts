@@ -320,7 +320,7 @@ export async function getStudentEmailsForCourse(
 
       return (
         enrollments
-          ?.map((enrollment: { profiles: { email: string } }) => enrollment.profiles.email)
+          ?.flatMap((enrollment: { profiles: { email: string }[] }) => enrollment.profiles.map(p => p.email))
           .filter(Boolean) || []
       );
     }
